@@ -213,6 +213,10 @@ footer a{text-decoration:none}
  .hero p{margin:10px 0 24px;font-size:15.5px;line-height:1.5}
 }
 
+/* opis zdjęcia w powiększeniu (jak na obecnej stronie) */
+.lb{flex-direction:column}
+.lb .lb-op{color:#fff;margin:14px 0 0;font-size:16.5px;line-height:1.45;text-align:center;max-width:min(92vw,900px)}
+.lb .lb-op:empty{display:none}
 /* podstrony */
 .ph{background:var(--br);color:#fff;position:relative}
 .ph::after{content:"";position:absolute;inset:12px;border:2px dashed rgba(255,255,255,.28);border-radius:6px;pointer-events:none}
@@ -673,7 +677,7 @@ footer{background:#2b1b0d}
    </form>
   </div>
  </div>
- <div class="lb" id="lb" role="dialog" aria-label="Powiększenie zdjęcia"><button type="button" aria-label="Zamknij">&times;</button><button type="button" class="lb-str l" data-k="-1" aria-label="Poprzednie zdjęcie">&#8592;</button><img alt=""><button type="button" class="lb-str p" data-k="1" aria-label="Następne zdjęcie">&#8594;</button></div>
+ <div class="lb" id="lb" role="dialog" aria-label="Powiększenie zdjęcia"><button type="button" aria-label="Zamknij">&times;</button><button type="button" class="lb-str l" data-k="-1" aria-label="Poprzednie zdjęcie">&#8592;</button><img alt=""><p class="lb-op"></p><button type="button" class="lb-str p" data-k="1" aria-label="Następne zdjęcie">&#8594;</button></div>
 </section>
 <div class="cta-pas"><div class="wrap"><div><h2>Nie ma tego w katalogu? Uszyjemy.</h2><p>Opisz produkt, wymiar i nakład. Odpowiemy z wyceną i propozycją materiałów.</p></div><div class="akcje"><a class="btn" href="kontakt.html">Zapytaj o wycenę</a><a class="tel" href="tel:+48501228145">501 228 145</a></div></div></div>
 </main>
@@ -710,7 +714,7 @@ document.addEventListener('click',function(e){
 licz();
 var lb=document.getElementById('lb');
 if(lb){var li=lb.querySelector('img'),lista=[],poz=0;
- function pokaz(i){poz=(i+lista.length)%lista.length;li.src=lista[poz].s;li.alt=lista[poz].a}
+ function pokaz(i){poz=(i+lista.length)%lista.length;li.src=lista[poz].s;li.alt=lista[poz].a;var op=lb.querySelector('.lb-op');if(op)op.textContent=lista[poz].a}
  document.addEventListener('click',function(e){var t=e.target.closest('[data-big]');if(!t||e.target.closest('.p-str'))return;if(t.dataset.moved)return;var gr=t.closest('[data-grupa]');lista=gr?[].map.call(gr.querySelectorAll('[data-big]'),function(x){return{s:x.dataset.big,a:(x.querySelector('img')||{}).alt||''}}):[{s:t.dataset.big,a:(t.querySelector('img')||{}).alt||''}];if(t.dataset.lista){lista=JSON.parse(t.dataset.lista);}poz=0;for(var i=0;i<lista.length;i++)if(lista[i].s===t.dataset.big)poz=i;lb.classList.toggle('galeria',lista.length>1);pokaz(poz);lb.classList.add('on')});
  lb.addEventListener('click',function(e){var s=e.target.closest('.lb-str');if(s){pokaz(poz+(+s.dataset.k));return}if(e.target!==li)lb.classList.remove('on')});
  document.addEventListener('keydown',function(e){if(!lb.classList.contains('on'))return;if(e.key==='Escape')lb.classList.remove('on');if(e.key==='ArrowRight')pokaz(poz+1);if(e.key==='ArrowLeft')pokaz(poz-1)})}
